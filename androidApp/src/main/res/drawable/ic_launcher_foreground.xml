@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Minimalist geometric "2" stroke centered within 28..80 adaptive safe zone -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,43 C34,34 49,33 52,42 C54,49 41,58 34,69 L55,69"
+        android:strokeColor="#284B7E"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="6.5" />
+    <!-- Signature breathing degree ring "°" at upper-right -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M68,34.5 A6.5,6.5 0 1,0 68,47.5 A6.5,6.5 0 1,0 68,34.5 Z"
+        android:strokeColor="#375E97"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="5.5" />
+</vector>

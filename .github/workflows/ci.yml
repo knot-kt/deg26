@@ -1,0 +1,48 @@
+name: 26° (deg26) CI & Release
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "v*"]
+  workflow_dispatch:
+
+concurrency:
+  group: deg26-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-package:
+    name: Verify Full Stack & Package APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Knot Wheel
+        uses: actions/checkout@v4
+        with:
+          repository: knot-kt/knot
+          path: knot
+      - name: Checkout 26° Product
+        uses: actions/checkout@v4
+        with:
+          path: deg26
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run Full KMP, Server, SQLite & Compose Checks
+        working-directory: deg26
+        run: ./gradlew check :androidApp:assembleDebug :androidApp:assembleRelease :deg26-server:installDist --no-daemon --console=plain
+      - name: Upload APK Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: deg26-v1-apks
+          path: |
+            deg26/androidApp/build/outputs/apk/debug/*.apk
+            deg26/androidApp/build/outputs/apk/release/*.apk
+          retention-days: 14
